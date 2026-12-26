@@ -89,7 +89,7 @@ jobs:
       # released as (a promotion), or is empty for new code.
       - name: Look up the push
         id: lookup
-        uses: jeff-fichtner/snackbyte-release-flow-action@d05378e7c5c8276eb5fb20e26c5a8469b93404c2 # v1.2.9
+        uses: jeff-fichtner/snackbyte-release-flow-action@35a23babe49ad65662a7146d516df612ea941bca # v1.2.10
         with:
           mode: lookup
       # The push-side gate, on new code only: a promoted tree passed it when it was first tagged.
@@ -114,7 +114,7 @@ jobs:
         run: npm run check:all
       - name: Resolve environment and derive version tag
         id: release
-        uses: jeff-fichtner/snackbyte-release-flow-action@d05378e7c5c8276eb5fb20e26c5a8469b93404c2 # v1.2.9
+        uses: jeff-fichtner/snackbyte-release-flow-action@35a23babe49ad65662a7146d516df612ea941bca # v1.2.10
         with:
           expect-tag: ${{ steps.lookup.outputs.tag }} # refuse any tag the look-up did not report
 
@@ -133,7 +133,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { ref: '${{ needs.version-and-tag.outputs.tag }}' }
-      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+      - uses: google-github-actions/auth@9f7340860df7cdfaba9f643d21e26ff0024a5e77 # v3.1.0
         with:
           workload_identity_provider: ${{ env.WIF_PROVIDER }}
           service_account: ${{ env.DEPLOY_SA }}
